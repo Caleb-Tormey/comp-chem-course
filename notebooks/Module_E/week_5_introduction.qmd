@@ -1,0 +1,30 @@
+# Module E: Single Molecules to Buld Matter 
+
+Up to this point in the course, we have lived almost entirely in the microscopic, quantum world. We solved the Schrödinger equation on numerical grids, optimized wavefunctions using the Variational Method, and built our own Hartree-Fock engine to model isolated atoms and small molecules.
+
+Now, we are zooming all the way out. 
+
+In the laboratory, you rarely work with a single isolated Hydrogen molecule in a vacuum. You work with a beaker of water, a block of iron, or a folding protein—macroscopic systems containing on the order of $10^{23}$ interacting particles. At this scale, solving the exact equations of motion or counting every possible arrangement of atoms is completely impossible. Even a tiny system runs headfirst into a **Combinatorial Explosion**, generating more possible states than there are atoms in the observable universe.
+
+To survive the macroscopic world, we have to change our strategy once again. We are going to embrace **randomness**.
+
+## The Philosophy: Rigorous Randomness
+
+Instead of trying to calculate every possible state of a system, we will use **Monte Carlo methods**—algorithms that rely on random numbers to intelligently sample the most physically important states of matter. 
+
+While using random numbers to simulate thermodynamics might sound like gambling, it is backed by rock-solid statistical mechanics. By biasing our random walks with the **Boltzmann factor** ($e^{-E / k_B T}$) and strictly enforcing **Detailed Balance**, we can mathematically guarantee that our simulated "random walkers" will accurately reproduce real-world equilibrium properties, phase transitions, and molecular folding.
+
+## What We Will Cover in Module E
+
+In this module, we will build from simple games of chance all the way up to emergent phase transitions and biological protein folding:
+
+1. **Section 1: Monte Carlo & Importance Sampling**  
+   We will start with the Law of Large Numbers (flipping coins and throwing darts to calculate $\pi$) before confronting the Combinatorial Explosion using 3-sided dice. You will see why "blind" uniform sampling fails when physics enters the picture, and you will implement the **Metropolis-Hastings algorithm** to sample directly from the Boltzmann distribution while obeying Detailed Balance.
+
+2. **Section 2: The Ising Model & Phase Transitions**  
+   You will apply your Metropolis engine to a 2D lattice of magnetic spins to simulate how microscopic interactions give rise to macroscopic magnetism. Along the way, you will learn two essential computational physics tricks—the **Local Energy Trick** and **Periodic Boundary Conditions**—before watching your simulation recreate the abrupt collapse of magnetism at the **Curie Temperature** ($T_c \approx 2.27$) and the fractal beauty of **Scale Invariance**.
+
+3. **Section 3: Simulated Annealing & Protein Folding (Capstone)**  
+   Finally, we will bring the entire course full circle. Way back in our optimization module, we saw how gradient-based algorithms get permanently trapped in local minima on rugged energy landscapes. By borrowing a trick from blacksmiths—heating a system up and cooling it slowly (**Simulated Annealing**)—you will teach your Monte Carlo walker to escape those traps. You will put this algorithm to the ultimate test on the **HP Lattice Protein Folding model**, using conformational ensembles to watch hydrophobic collapse happen live on your screen.
+
+Let's roll the dice and start simulating bulk matter!:walker

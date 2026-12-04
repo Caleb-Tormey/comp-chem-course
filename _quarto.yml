@@ -42,6 +42,12 @@ book:
         - notebooks/Module_D/week_4_RH_basics.qmd
         - notebooks/Module_D/week_4_diatomics.qmd
         - notebooks/Module_D/week_4_UHF.qmd
+    
+    - part: "Module E: Monte Carlo Methods"
+      chapters:
+        - notebooks/Module_E/week_5_introduction.qmd
+        - notebooks/Module_E/week_5_MC_importance_sample.qmd
+        
 
 
     
