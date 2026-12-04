@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>19&nbsp; Crash Course in Writing Programs for People Who Are Good at Math and Science But Never Bothered to Take a CS Course – Computing Chemistry with Code: A Beginner's Guide </title>
+<title>21&nbsp; Crash Course in Writing Programs for People Who Are Good at Math and Science But Never Bothered to Take a CS Course – Computing Chemistry with Code: A Beginner's Guide </title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -72,7 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
 <link href="../../notebooks/Appendix/appendix_linear_algebra.html" rel="next">
-<link href="../../notebooks/Module_E/week_5_MC_importance_sample.html" rel="prev">
+<link href="../../notebooks/Module_E/week_5_annealing.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-39cbe70d8ad49dd0f8de25287be8b35c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -157,7 +157,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/Appendix/appendix_crash_course.html">Appendices</a></li><li class="breadcrumb-item"><a href="../../notebooks/Appendix/appendix_crash_course.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Crash Course in Writing Programs for People Who Are Good at Math and Science But Never Bothered to Take a CS Course</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/Appendix/appendix_crash_course.html">Appendices</a></li><li class="breadcrumb-item"><a href="../../notebooks/Appendix/appendix_crash_course.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Crash Course in Writing Programs for People Who Are Good at Math and Science But Never Bothered to Take a CS Course</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -337,6 +337,18 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">The Power of Randomness (Simple Sampling)</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/Module_E/week_5_ising.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">The Physics of a Magnet: What is the Ising Model?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/Module_E/week_5_annealing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">The Return of the Local Minimum (Full Circle)</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -348,13 +360,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../notebooks/Appendix/appendix_crash_course.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Crash Course in Writing Programs for People Who Are Good at Math and Science But Never Bothered to Take a CS Course</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Crash Course in Writing Programs for People Who Are Good at Math and Science But Never Bothered to Take a CS Course</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../notebooks/Appendix/appendix_linear_algebra.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Appendix: A Chemist’s Crash Course in Linear Algebra</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Appendix: A Chemist’s Crash Course in Linear Algebra</span></span></a>
   </div>
 </li>
       </ul>
@@ -375,16 +387,16 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#crash-course-in-writing-programs-for-people-who-are-good-at-math-and-science-but-never-bothered-to-take-a-cs-course" id="toc-crash-course-in-writing-programs-for-people-who-are-good-at-math-and-science-but-never-bothered-to-take-a-cs-course" class="nav-link active" data-scroll-target="#crash-course-in-writing-programs-for-people-who-are-good-at-math-and-science-but-never-bothered-to-take-a-cs-course"><span class="header-section-number">20</span> Crash Course in Writing Programs for People Who Are Good at Math and Science But Never Bothered to Take a CS Course</a></li>
+  <li><a href="#crash-course-in-writing-programs-for-people-who-are-good-at-math-and-science-but-never-bothered-to-take-a-cs-course" id="toc-crash-course-in-writing-programs-for-people-who-are-good-at-math-and-science-but-never-bothered-to-take-a-cs-course" class="nav-link active" data-scroll-target="#crash-course-in-writing-programs-for-people-who-are-good-at-math-and-science-but-never-bothered-to-take-a-cs-course"><span class="header-section-number">22</span> Crash Course in Writing Programs for People Who Are Good at Math and Science But Never Bothered to Take a CS Course</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/Caleb-Tormey/comp-chem-course/blob/master/notebooks/Appendix/appendix_crash_course.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/Caleb-Tormey/comp-chem-course/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-code-links"><h2>Code Links</h2><ul><li><a href="https://github.com/Caleb-Tormey/comp-chem-course/blob/master"><i class="bi bi-file-code"></i>Download Notebook Source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/Appendix/appendix_crash_course.html">Appendices</a></li><li class="breadcrumb-item"><a href="../../notebooks/Appendix/appendix_crash_course.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Crash Course in Writing Programs for People Who Are Good at Math and Science But Never Bothered to Take a CS Course</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/Appendix/appendix_crash_course.html">Appendices</a></li><li class="breadcrumb-item"><a href="../../notebooks/Appendix/appendix_crash_course.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Crash Course in Writing Programs for People Who Are Good at Math and Science But Never Bothered to Take a CS Course</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Crash Course in Writing Programs for People Who Are Good at Math and Science But Never Bothered to Take a CS Course</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Crash Course in Writing Programs for People Who Are Good at Math and Science But Never Bothered to Take a CS Course</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
 
 
@@ -401,8 +413,8 @@ window.Quarto = {
 </header>
 
 
-<section id="crash-course-in-writing-programs-for-people-who-are-good-at-math-and-science-but-never-bothered-to-take-a-cs-course" class="level1" data-number="20">
-<h1 data-number="20"><span class="header-section-number">20</span> Crash Course in Writing Programs for People Who Are Good at Math and Science But Never Bothered to Take a CS Course</h1>
+<section id="crash-course-in-writing-programs-for-people-who-are-good-at-math-and-science-but-never-bothered-to-take-a-cs-course" class="level1" data-number="22">
+<h1 data-number="22"><span class="header-section-number">22</span> Crash Course in Writing Programs for People Who Are Good at Math and Science But Never Bothered to Take a CS Course</h1>
 <p>If you can balance a complex chemical equation or solve a differential equation, you absolutely have the logic skills required to program. Programming is just learning a new, highly specific notation to tell the computer how to do the math for you.</p>
 <p>This appendix covers the five pillars you need to survive this course:</p>
 <ol type="1">
@@ -985,13 +997,13 @@ window._ojs.runtime.interpretFromScriptTags();
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../../notebooks/Module_E/week_5_MC_importance_sample.html" class="pagination-link" aria-label="The Power of Randomness (Simple Sampling)">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">The Power of Randomness (Simple Sampling)</span></span>
+      <a href="../../notebooks/Module_E/week_5_annealing.html" class="pagination-link" aria-label="The Return of the Local Minimum (Full Circle)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">The Return of the Local Minimum (Full Circle)</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../../notebooks/Appendix/appendix_linear_algebra.html" class="pagination-link" aria-label="Appendix: A Chemist's Crash Course in Linear Algebra">
-        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Appendix: A Chemist’s Crash Course in Linear Algebra</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Appendix: A Chemist’s Crash Course in Linear Algebra</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">

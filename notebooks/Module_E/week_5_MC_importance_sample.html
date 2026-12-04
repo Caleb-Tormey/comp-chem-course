@@ -71,7 +71,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../notebooks/Appendix/appendix_crash_course.html" rel="next">
+<link href="../../notebooks/Module_E/week_5_ising.html" rel="next">
 <link href="../../notebooks/Module_E/week_5_introduction.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-39cbe70d8ad49dd0f8de25287be8b35c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -337,6 +337,18 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">The Power of Randomness (Simple Sampling)</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/Module_E/week_5_ising.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">The Physics of a Magnet: What is the Ising Model?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/Module_E/week_5_annealing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">The Return of the Local Minimum (Full Circle)</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -348,13 +360,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../notebooks/Appendix/appendix_crash_course.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Crash Course in Writing Programs for People Who Are Good at Math and Science But Never Bothered to Take a CS Course</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Crash Course in Writing Programs for People Who Are Good at Math and Science But Never Bothered to Take a CS Course</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../notebooks/Appendix/appendix_linear_algebra.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Appendix: A Chemist’s Crash Course in Linear Algebra</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Appendix: A Chemist’s Crash Course in Linear Algebra</span></span></a>
   </div>
 </li>
       </ul>
@@ -425,7 +437,7 @@ window.Quarto = {
 <h2 data-number="18.1" class="anchored" data-anchor-id="example-1-the-coin-flip-law-of-large-numbers"><span class="header-section-number">18.1</span> Example 1: The Coin Flip (Law of Large Numbers)</h2>
 <p>If we want to know the probability of a fair coin landing on Heads, exact math tells us <span class="math inline">\(P(\text{Heads}) = 0.5\)</span>. But what if we don’t know the math behind a system? We can simply run an experiment over and over and take the average.</p>
 <p>If we flip a coin 10 times, we might get 7 Heads (<span class="math inline">\(0.70\)</span>). Random noise dominates small samples. However, the <strong>Law of Large Numbers</strong> guarantees that as the number of samples <span class="math inline">\(N \to \infty\)</span>, our sample average mathematically converges to the true expected value.</p>
-<div id="9144b3da" class="cell" data-execution_count="1">
+<div id="a8c79f63" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -470,7 +482,7 @@ window.Quarto = {
 <li>Ratio of the areas: <span class="math inline">\(\frac{A_c}{A_s} = \frac{\pi}{4}\)</span></li>
 </ul>
 <p>If we throw darts completely randomly (uniformly) across the square, the fraction of darts that land inside the circle (<span class="math inline">\(x^2 + y^2 \le 1\)</span>) approximates <span class="math inline">\(\frac{\pi}{4}\)</span>. Multiply that fraction by <span class="math inline">\(4\)</span>, and we get <span class="math inline">\(\pi\)</span>!</p>
-<div id="224b9645" class="cell" data-execution_count="2">
+<div id="73880b58" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>N_darts <span class="op">=</span> <span class="dv">2000</span></span>
@@ -518,7 +530,7 @@ True Pi:            3.14159</code></pre>
 <p>How many total possible arrangements—called <strong>microstates</strong> (<span class="math inline">\(\Omega\)</span>)—exist?</p>
 <p><span class="math display">\[\Omega = 3^{\,3} = 27 \text{ total microstates}\]</span></p>
 <p>Because <span class="math inline">\(27\)</span> is tiny, we can use <strong>exact counting</strong>. A computer can list every single combination—<span class="math inline">\((0,0,0), (0,0,1), \dots, (2,2,2)\)</span>—calculate the sum of each roll, and find the exact average sum in a microsecond.</p>
-<div id="44860900" class="cell" data-execution_count="3">
+<div id="e10252ff" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> itertools</span>
@@ -562,7 +574,7 @@ Exact Average Sum: 3.000</code></pre>
 <section id="blind-uniform-sampling-to-the-rescue-for-dice" class="level2" data-number="19.2">
 <h2 data-number="19.2" class="anchored" data-anchor-id="blind-uniform-sampling-to-the-rescue-for-dice"><span class="header-section-number">19.2</span> Blind Uniform Sampling to the Rescue (For Dice)</h2>
 <p>Instead of generating all <span class="math inline">\(531,441\)</span> states for our <span class="math inline">\(12\)</span> dice, let’s use our dartboard strategy: randomly roll the 12 dice just <span class="math inline">\(1,000\)</span> times and average the sums.</p>
-<div id="3c503c15" class="cell" data-execution_count="4">
+<div id="88e4d31e" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>N_dice <span class="op">=</span> <span class="dv">12</span></span>
@@ -615,7 +627,7 @@ Blind Uniform Sample (1,000 rolls): 11.913</code></pre>
 </ul></li>
 </ol>
 <p>Let’s run the Metropolis algorithm on our 12 atoms at <span class="math inline">\(T = 1.0\)</span> (with <span class="math inline">\(k_B = 1\)</span>) and compare it to our blind uniform sampling average.</p>
-<div id="ec07a17f" class="cell" data-execution_count="5">
+<div id="cce3f58f" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>N_atoms <span class="op">=</span> <span class="dv">12</span></span>
@@ -1274,8 +1286,8 @@ window._ojs.runtime.interpretFromScriptTags();
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../notebooks/Appendix/appendix_crash_course.html" class="pagination-link" aria-label="Crash Course in Writing Programs for People Who Are Good at Math and Science But Never Bothered to Take a CS Course">
-        <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Crash Course in Writing Programs for People Who Are Good at Math and Science But Never Bothered to Take a CS Course</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../notebooks/Module_E/week_5_ising.html" class="pagination-link" aria-label="The Physics of a Magnet: What is the Ising Model?">
+        <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">The Physics of a Magnet: What is the Ising Model?</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
