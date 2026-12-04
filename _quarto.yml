@@ -47,6 +47,8 @@ book:
       chapters:
         - notebooks/Module_E/week_5_introduction.qmd
         - notebooks/Module_E/week_5_MC_importance_sample.qmd
+        - notebooks/Module_E/week_5_isng.qmd
+        - notebooks/Module_E/week_5_annealing.qmd
         
 
 
