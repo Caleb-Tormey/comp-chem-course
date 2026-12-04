@@ -1,0 +1,212 @@
+# The Physics of a Magnet: What is the Ising Model?
+
+In Section 1, we built the Metropolis-Hastings algorithm and used it to sample the Boltzmann distribution of $12$ independent atoms. However, real matter is interesting precisely because atoms are *not* independent—they constantly push, pull, and align with their neighbors.
+
+Today, we apply our Metropolis engine to one of the most famous models in statistical mechanics: **The Ising Model**.
+
+How does a plain block of iron become a permanent magnet? It all comes down to microscopic electron spin. Each atom in the metal acts like a tiny compass needle (a magnetic dipole).
+* If those tiny dipoles point in random directions, they cancel one another out, and the iron is non-magnetic (**Paramagnetic**).
+* If they spontaneously align in the *same* direction, their tiny magnetic fields add together to create a macroscopic permanent magnet (**Ferromagnetic**).
+
+The Ising Model strips away the complex quantum mechanics of iron and reduces the material to a 2D square grid of atoms. Each site on the grid holds a single spin $s_i$ that can only point in one of two directions: **Up ($+1$)** or **Down ($-1$)**.
+
+Our goal is to watch how simple, microscopic neighbor interactions give rise to a sudden macroscopic **phase transition**, and how heat destroys magnetism.
+
+# The Math: The Ising Hamiltonian
+
+To run a Monte Carlo simulation, we need an equation for the total energy of any spin configuration. The Ising Hamiltonian is remarkably compact:
+
+$$E = -J \sum_{\langle ij \rangle} s_i s_j$$
+
+Let's unpack the two key pieces of this equation:
+
+1. **The Coupling Constant ($J$):** This controls how strongly neighboring spins interact and whether they prefer to match or oppose each other.
+   * **Ferromagnetic ($J > 0$):** Because of the minus sign in front of $J$, the energy is *lowered* when neighboring spins match ($+1 \times +1 = +1$, or $-1 \times -1 = +1$). Spins want to align!
+   * **Antiferromagnetic ($J < 0$):** The energy is lowered when neighboring spins point in *opposite* directions ($+1 \times -1 = -1$), forming an alternating checkerboard pattern.
+2. **Nearest-Neighbor Summation ($\langle ij \rangle$):** The angle brackets mean we *only* sum over pairs of atoms that are directly adjacent on the grid (Top, Bottom, Left, and Right). We ignore diagonal and distant atoms.
+
+# Two Crucial Computational Tricks
+
+Before we write the Metropolis loop, we have to solve two practical problems that show up in almost every bulk-matter simulation.
+
+## 1. Algorithmic Efficiency: The Local Energy Trick
+
+Suppose we simulate a $100 \times 100$ grid ($10,000$ spins). Calculating the total energy $E$ of the entire board from scratch requires summing over $20,000$ neighbor pairs. If we did that on every single attempted spin flip, our computer would grind to a halt.
+
+Notice, however, that when we flip a **single spin** $s_{\text{center}} \to -s_{\text{center}}$, $99.9\%$ of the grid does not change! Only the $4$ bonds touching that specific spin change sign.
+
+* Energy of that spin *before* flipping: $E_{\text{old}} = -J \, s_{\text{center}} (s_{\text{top}} + s_{\text{bottom}} + s_{\text{left}} + s_{\text{right}})$
+* Energy of that spin *after* flipping: $E_{\text{new}} = +J \, s_{\text{center}} (s_{\text{top}} + s_{\text{bottom}} + s_{\text{left}} + s_{\text{right}})$
+
+Subtracting the two gives the **Local Energy Trick**:
+
+$$\Delta E = E_{\text{new}} - E_{\text{old}} = 2 J \, s_{\text{center}} \left( s_{\text{top}} + s_{\text{bottom}} + s_{\text{left}} + s_{\text{right}} \right)$$
+
+Instead of $20,000$ operations per step, we only need four additions and a multiplication! Optimizing the math before writing the code speeds up our simulation by orders of magnitude.
+
+## 2. Dealing with Edges: Periodic Boundary Conditions (PBC)
+
+Atoms in the middle of our grid have $4$ neighbors. Atoms along the edges only have $3$, and atoms in the corners only have $2$.
+
+In a real chunk of iron, surface atoms make up a negligible fraction of the $10^{23}$ atoms inside the bulk. On a small $20 \times 20$ computer grid, however, edge atoms make up nearly $20\%$ of the entire system, introducing artificial "surface tension" that distorts bulk thermodynamics.
+
+To eliminate edges completely, we use **Periodic Boundary Conditions (PBC)**—often called the **"Pac-Man Rule"**:
+* Stepping off the right edge wraps you immediately back to the left edge.
+* Stepping off the bottom edge wraps you immediately back to the top edge.
+
+Geometrically, we have folded our flat 2D square into the surface of a donut (a torus). Every single spin now has exactly $4$ neighbors. In Python, the modulo operator (`% N`) handles this wrapping in a single line of code: `(i + 1) % N` and `(i - 1) % N`.
+
+# Building the Ising Simulation Engine
+
+Let's translate our initialization, Local Energy Trick, Periodic Boundary Conditions, and Metropolis sweep into Python. Notice that one **Monte Carlo sweep** consists of $N \times N$ attempted spin flips, giving every atom on the grid an average of one chance to flip.
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+
+plt.style.use('seaborn-v0_8-whitegrid')
+np.random.seed(42)
+
+def initialize_grid(N):
+    """Generates an N x N grid of random +1 and -1 spins."""
+    return np.random.choice([-1, 1], size=(N, N))
+
+def calculate_delta_E(grid, i, j, J=1.0):
+    """Calculates the local energy change if spin (i, j) is flipped using PBC."""
+    N = grid.shape[0]
+    s_center = grid[i, j]
+    
+    # Periodic Boundary Conditions (Pac-Man Rule) via modulo % N
+    s_top    = grid[(i - 1) % N, j]
+    s_bottom = grid[(i + 1) % N, j]
+    s_left   = grid[i, (j - 1) % N]
+    s_right  = grid[i, (j + 1) % N]
+    
+    return 2.0 * J * s_center * (s_top + s_bottom + s_left + s_right)
+
+def metropolis_sweep(grid, T, J=1.0):
+    """Performs one full sweep (N*N attempted flips) over the grid."""
+    N = grid.shape[0]
+    for _ in range(N * N):
+        i = np.random.randint(0, N)
+        j = np.random.randint(0, N)
+        
+        delta_E = calculate_delta_E(grid, i, j, J)
+        
+        if delta_E <= 0 or np.random.rand() < np.exp(-delta_E / T):
+            grid[i, j] *= -1
+    return grid
+
+# Quick visual check of a random initial grid
+test_grid = initialize_grid(20)
+plt.figure(figsize=(4, 4))
+plt.imshow(test_grid, cmap='coolwarm', vmin=-1, vmax=1)
+plt.title("Initial Random Ising Grid (20x20)")
+plt.axis('off')
+plt.show()
+```
+
+# Visualizing the Phase Transition
+
+Before we measure numerical averages, let's use our eyes! By equilibrating a $60 \times 60$ grid at four different temperatures, we can watch the system cool from a chaotic, high-temperature "gas" of random spins into massive, ordered magnetic continents:
+
+* **$T = 5.0$:** High heat; thermal energy completely overwhelms $J$. Pure chaos.
+* **$T = 3.0$:** Cooling down; small, temporary clusters begin to flicker into existence.
+* **$T = 2.27$:** The **Critical Point** ($T_c$); intricate, swirling domains of every size appear simultaneously.
+* **$T = 1.5$:** Cold; $J$ dominates thermal noise, locking the grid into large, uniform magnetic blocks.
+
+```{python}
+temperatures = [5.0, 3.0, 2.27, 1.5]
+N_visual = 60
+J = 1.0
+
+fig, axes = plt.subplots(1, 4, figsize=(16, 4))
+
+for ax, T_snap in zip(axes, temperatures):
+    grid_snap = initialize_grid(N_visual)
+    
+    # Lower temperatures need more sweeps to let domains grow and merge
+    num_sweeps = 60 if T_snap > 3.0 else 180
+    for _ in range(num_sweeps):
+        metropolis_sweep(grid_snap, T_snap, J)
+        
+    ax.imshow(grid_snap, cmap='coolwarm', vmin=-1, vmax=1)
+    ax.set_title(f"T = {T_snap}", fontsize=14)
+    ax.axis('off')
+
+plt.suptitle("Ising Model: From Thermal Chaos to Magnetic Order", fontsize=16)
+plt.tight_layout()
+plt.show()
+```
+
+# Macroscopic Observables & The Curie Temperature ($T_c$)
+
+To quantify what our eyes just saw, we measure the **Magnetization ($M$)**, which is simply the average spin across the entire grid:
+
+$$M = \frac{1}{N^2} \sum_{i=1}^{N^2} s_i$$
+
+* When $M \approx 0$, there are roughly equal numbers of $+1$ and $-1$ spins. They cancel out, leaving a non-magnetic **Paramagnet**.
+* When $|M| \approx 1$, almost all spins point in the same direction (either all Up or all Down), creating a permanent **Ferromagnet**.
+
+*(Note: Because an all-Up grid and an all-Down grid have the exact same energy, we track the absolute value $|M|$ so that flips between $+1$ and $-1$ across different runs don't cancel out).*
+
+In 1944, Nobel laureate Lars Onsager solved the 2D Ising Model analytically and proved that the abrupt collapse of magnetism—the **Curie Temperature ($T_c$)**—occurs at an exact mathematical value (in units where $J = 1$ and $k_B = 1$):
+
+$$T_c = \frac{2}{\ln(1 + \sqrt{2})} \approx 2.269$$
+
+Let's sweep our Monte Carlo simulator across a range of temperatures from $T = 1.0$ to $T = 4.0$ and see if our random numbers can rediscover Onsager's exact phase transition!
+
+```{python}
+N_sweep = 16
+J = 1.0
+T_range = np.linspace(1.0, 4.0, 25)
+magnetizations = []
+
+for T in T_range:
+    # Start ordered at low T to avoid getting trapped in slow-moving domain walls
+    grid = np.ones((N_sweep, N_sweep), dtype=int)
+    
+    # Burn-in (Equilibration)
+    for _ in range(150):
+        metropolis_sweep(grid, T, J)
+        
+    # Production (Sampling)
+    m_samples = []
+    for _ in range(150):
+        metropolis_sweep(grid, T, J)
+        m_samples.append(abs(np.mean(grid)))
+        
+    magnetizations.append(np.mean(m_samples))
+
+plt.figure(figsize=(8, 5))
+plt.plot(T_range, magnetizations, 'o-', color='royalblue', linewidth=2, label='Monte Carlo $|M|$')
+plt.axvline(2.269, color='crimson', linestyle='--', linewidth=2, label=r'Onsager Exact $T_c \approx 2.269$')
+
+plt.title("2D Ising Model: Spontaneous Magnetization vs. Temperature", fontsize=14)
+plt.xlabel("Temperature ($T$)", fontsize=12)
+plt.ylabel("Average Magnetization ($|M|$)", fontsize=12)
+plt.ylim(-0.05, 1.08)
+plt.legend(fontsize=11)
+plt.show()
+```
+
+Look at that curve! Below $T_c$, the spins lock together and $|M|$ stays near $1.0$. Right as the temperature crosses $T_c \approx 2.27$, thermal noise catastrophically shatters the magnetic order and $|M|$ plunges toward zero. *(On a finite $16 \times 16$ grid, the drop is slightly rounded rather than a razor-sharp cliff; as $N \to \infty$, the transition becomes infinitely sharp).*
+
+# Bonus: The Critical Point and Scale Invariance
+
+Something truly extraordinary happens if you sit *precisely* at the critical temperature ($T = T_c \approx 2.27$).
+
+At a very high temperature ($T = 5.0$), the grid is pure random noise. If you compare a small $40 \times 40$ grid to a large $120 \times 120$ grid without axes, your eyes can immediately tell which one is "zoomed in": the small grid looks like chunky pixels, while the large grid looks like fine dust. The system has an obvious visual **scale**.
+
+At $T_c$, however, the Ising model exhibits **Scale Invariance**:
+* **Fractal Domains:** You see massive continents of $+1$ spins, containing lakes of $-1$ spins, containing tiny islands of $+1$ spins, repeating all the way down to single atoms.
+* **Self-Similarity:** If you hide the axes, a zoomed-in grid and a zoomed-out grid become statistically indistinguishable!
+* **Infinite Correlation Length:** Even though our Hamiltonian dictates that every spin *only* talks to its $4$ immediate neighbors, at $T_c$ a single spin flip on one side of the grid can trigger a domino effect that communicates all the way to the opposite side. The **correlation length** ($\xi$) diverges toward infinity!
+
+This fractal scale invariance is not unique to magnets—it is a universal signature of continuous phase transitions, appearing in everything from liquid-gas critical points in water to phase separation in biological cell membranes.
+
+### Looking Ahead
+
+In the code above, you might have noticed a subtle hint in our comment: *"Start ordered at low T to avoid getting trapped in slow-moving domain walls."* If you start from a random grid and drop it straight into an ultra-low temperature (a rapid **quench**), competing red and blue continents can freeze in place and get stuck in a high-energy **local minimum**.
+
+In **Section 3**, we will bring the entire course full circle by learning how to escape these kinetic traps using **Simulated Annealing**, applying it to both rugged mathematical landscapes and biological **Protein Folding**!
